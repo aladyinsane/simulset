@@ -91,13 +91,15 @@ columns logged as `free_text`/`identifier` with a WARNING are the most
 likely place to accidentally leak PII if resampled naively.
 
 `n_non_null` and `missing_rate` do not add up to `row_count`, and that is on
-purpose. `missing_rate` counts only the missing markers listed above. `n_non_null`
-counts the values used in the stats: the parsed numbers or dates, or for an
-all-digit ID/code column the all-digit values. A value that cannot be parsed (`inf`
-or `bad` in a number column, `UNKNOWN` in an ID column) is in neither count: it is
-unparseable, not missing, so it is left out of the stats and not added to
-`missing_rate`. The rows that are missing from both counts are the unparseable ones.
-Example: a 200-row number column with one blank, one `inf` and one `bad` gives
+purpose. `missing_rate` counts only the missing markers listed above. In numeric,
+date and `identifier` columns, `n_non_null` counts only the values that parsed: the
+numbers or dates, or for an all-digit column classified as `identifier`, the
+all-digit values. A value that cannot be parsed (`inf` or `bad` in a number column,
+`UNKNOWN` in an all-digit column classified as `identifier`) is in neither count: it
+is unparseable, not missing, so it is left out of the stats and not added to
+`missing_rate`. The rows missing from both counts in those columns are the
+unparseable ones. Categorical and free_text columns count every non-missing value,
+so they have no gap. Example: a 200-row number column with one blank, one `inf` and one `bad` gives
 `n_non_null` 197 and `missing_rate` 0.005 (1 of 200), and the 2 unparseable rows
 make up the rest.
 
