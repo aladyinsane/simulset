@@ -1,3 +1,6 @@
+Tier: Parked
+Done; parked 2026-11-28. Nothing queued. how-we-work depends on it.
+
 # Status
 
 ## Waiting on Lauren
