@@ -10,10 +10,11 @@
 
 ## Ready
 
-- Optional, only if Lauren asks: `profile.json`'s `n_non_null` leaves out unparseable values, but `missing_rate` doesn't count them as missing, so the two don't add up to `row_count`. A docs note if Lauren wants one.
+- (none)
 
 ## Done
 
+- README note: `n_non_null` and `missing_rate` don't add up to `row_count`; the gap is unparseable values (docs PR, PR open, waiting on check and merge).
 - The numeric and date parse warnings in `classify.py` now say unparseable values are left out of the stats and not counted as missing, matching Lauren's 2026-11-23 decision.
 - Lauren decided, 2026-11-23: infinity values stay unparseable, not missing, so a number column with over 2% inf does not stay numeric. No code change.
 - README section "What the output counts as": the release check for output CSVs and what stays protected (docs PR).
